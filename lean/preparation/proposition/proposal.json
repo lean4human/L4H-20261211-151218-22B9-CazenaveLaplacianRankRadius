@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite, simple, undirected, connected graph with at least two vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin (n + 2))) [DecidableRel G.Adj],\n    G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A$ be its adjacency matrix, $D$ its diagonal degree matrix, and $\\mathcal L=D-A$ its ordinary Laplacian.",
+      "id": "ordinary-laplacian",
+      "lean_fragment": "((G.lapMatrix ℝ).rank : ℝ) ≤ largestAdjEigenvalue ^ (2 + G.radius.toNat)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda_1$ be the largest eigenvalue of $A$.",
+      "id": "largest-adjacency-eigenvalue",
+      "lean_fragment": "let largestAdjEigenvalue :=\n        (G.isHermitian_adjMatrix ℝ).eigenvalues₀\n          (Fin.cast (Fintype.card_fin (n + 2)).symm (0 : Fin (n + 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph radius is $\\operatorname{rad}(G)=\\min_{v\\in V(G)}\\max_{w\\in V(G)}\\operatorname{dist}_G(v,w)$, where $\\operatorname{dist}_G$ is shortest-path distance.",
+      "id": "graph-radius",
+      "lean_fragment": "((G.lapMatrix ℝ).rank : ℝ) ≤ largestAdjEigenvalue ^ (2 + G.radius.toNat)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following inequality hold for every graph $G$ satisfying the assumptions?\n\n$$\\operatorname{rank}_{\\mathbb R}(\\mathcal L)\\le \\lambda_1^{\\,2+\\operatorname{rad}(G)}.$$",
+      "id": "universal-inequality",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin (n + 2))) [DecidableRel G.Adj],\n    G.Connected →\n      let largestAdjEigenvalue :=\n        (G.isHermitian_adjMatrix ℝ).eigenvalues₀\n          (Fin.cast (Fintype.card_fin (n + 2)).symm (0 : Fin (n + 2)))\n      ((G.lapMatrix ℝ).rank : ℝ) ≤ largestAdjEigenvalue ^ (2 + G.radius.toNat)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a71e04f82e6556087bcf14724752471a279b7f8",
+  "reading": {
+    "en": {
+      "contribution": "The formal target records the universal inequality for finite simple undirected connected graphs with at least two vertices. The cited Trureturing declaration gives a finite rooted tree whose ordinary Laplacian rank exceeds the proposed bound.",
+      "credit": "Tristan Cazenave lists the conjecture in Table One of the cited paper. It comes from the conjecture corpus of Elie Duhamel and Tristan Cazenave. Trureturing supplied the formal counterexample.",
+      "motivation": "For a connected graph the ordinary Laplacian has rank one less than the vertex count. The conjecture asks whether the largest adjacency eigenvalue raised to two plus the graph radius bounds this rank.",
+      "statement": "Does the following inequality hold for every graph $G$ satisfying the assumptions?\n\n$$\\operatorname{rank}_{\\mathbb R}(\\mathcal L)\\le \\lambda_1^{\\,2+\\operatorname{rad}(G)}.$$",
+      "title": "Cazenave’s Laplacian rank and graph radius conjecture"
+    },
+    "zh": {
+      "contribution": "形式化目标完整表达了至少有两个顶点的有限简单无向连通图上的全称不等式。Trureturing 的固定声明给出一棵有限有根树，其普通拉普拉斯矩阵的秩超过猜想给出的上界。",
+      "credit": "Tristan Cazenave 在所引论文的表一列出这条猜想，题目来自 Elie Duhamel 与 Tristan Cazenave 的猜想语料库。形式化反例归功于 Trureturing。",
+      "motivation": "连通图的普通拉普拉斯矩阵的秩等于顶点数减一。该猜想问，以最大邻接特征值为底、以图半径加二为指数所得的幂能否为这个秩提供上界。",
+      "statement": "满足下列假设的每个图 $G$ 是否都满足下式？\n\n$$\\operatorname{rank}_{\\mathbb R}(\\mathcal L)\\le \\lambda_1^{\\,2+\\operatorname{rad}(G)}.$$",
+      "title": "卡泽纳夫的拉普拉斯矩阵秩与图半径猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-151218-22B9-CazenaveLaplacianRankRadius",
+  "review_scope": {
+    "boundary_cases": "The zero parameter includes connected graphs on two vertices. Finite connected graphs have finite distances and a valid first eigenvalue.",
+    "correspondence": {
+      "conclusion": "Real ordinary Laplacian rank is at most the largest adjacency eigenvalue raised to two plus graph radius.",
+      "correspondence": "Finite relabeling preserves the matrices up to indexing, their rank and spectrum, and all distances determining the radius.",
+      "definitions": "The source defines the ordinary Laplacian, descending adjacency spectrum and radius by shortest-path eccentricity.",
+      "hypotheses": "The graph is finite, simple, undirected and connected and has at least two vertices.",
+      "reviewer": "site-review--Mvbu8ilCNEJegpX8zbSGGGJnU_Oafw4v6-0GrF7XeA",
+      "scope": "The target covers the complete rank inequality. Row thirty-nine on the Randić index is an independently listed conjecture.",
+      "source_statement": "Section Two, Table One, row thirty-eight poses the universal inequality under the conventions in Section One."
+    },
+    "dependencies": "Mathlib provides the graph and matrix objects of the target. The separate disproof imports the fixed Trureturing theorem.",
+    "domains": "Finite ordinals cover all graph orders starting at two. The exponent is natural and the comparison is real.",
+    "nonvacuity": "The two-vertex single-edge graph is admissible, as is the finite tree used for the counterexample.",
+    "preparer": "site-publication-4a71e04f82e6556087bcf14724752471a279b7f8",
+    "reviewer": "site-review--Mvbu8ilCNEJegpX8zbSGGGJnU_Oafw4v6-0GrF7XeA",
+    "source_sha256": "39fc5e653647ddcb54e3e146cd940ed4ddc1956eaeb560968b41a3785e774762",
+    "target_digest": "4059fea1839a3392d82a4f4b7dc6f72212436364edc858355c292f42574d285f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tristan Cazenave"
+    ],
+    "locator": "Section Two, Table One, row thirty-eight. Graph and matrix conventions appear in Section One.",
+    "path": "README.md",
+    "prior_credit": "Tristan Cazenave lists this conjecture from the corpus of Elie Duhamel and Tristan Cazenave. The TrureTuring preregistration identifies it as companion entry 2547129. The cited Lean theorem gives a counterexample.",
+    "revision": "4a71e04f82e6556087bcf14724752471a279b7f8",
+    "sha256": "39fc5e653647ddcb54e3e146cd940ed4ddc1956eaeb560968b41a3785e774762"
+  },
+  "source_digest": "39fc5e653647ddcb54e3e146cd940ed4ddc1956eaeb560968b41a3785e774762",
+  "sources": {
+    "README.md": {
+      "sha256": "39fc5e653647ddcb54e3e146cd940ed4ddc1956eaeb560968b41a3785e774762"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin (n + 2))) [DecidableRel G.Adj],\n    G.Connected →\n      let largestAdjEigenvalue :=\n        (G.isHermitian_adjMatrix ℝ).eigenvalues₀\n          (Fin.cast (Fintype.card_fin (n + 2)).symm (0 : Fin (n + 2)))\n      ((G.lapMatrix ℝ).rank : ℝ) ≤ largestAdjEigenvalue ^ (2 + G.radius.toNat)\n",
+    "state": "preparing",
+    "target_digest": "4059fea1839a3392d82a4f4b7dc6f72212436364edc858355c292f42574d285f"
+  },
+  "target_id": "proposition"
+}
