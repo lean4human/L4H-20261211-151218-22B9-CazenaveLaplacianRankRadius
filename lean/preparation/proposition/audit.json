@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero parameter gives two vertices and includes the connected graph of order two.",
+      "clause": "graph-domain",
+      "conclusion": "Every admissible graph is subject to the same proposed rank inequality.",
+      "definitions": "The finite ordinal supplies the vertices, and a simple graph supplies symmetric and irreflexive adjacency.",
+      "dependencies": "The decidable adjacency instance supplies finite decisions on the edge relation.",
+      "hypotheses": "Connectedness is the antecedent. Adding two to the natural parameter imposes the source’s lower order bound.",
+      "nonvacuity": "The graph formed by one edge and its two endpoints satisfies the full graph domain.",
+      "quantifiers": "Every natural parameter covers all graphs of the corresponding finite order, via a finite labeling.",
+      "scope_and_credit": "Section One fixes the domain used by Tristan Cazenave in Table One row thirty-eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Laplacian rank remains defined for a singular matrix, including at the smallest admitted order.",
+      "clause": "ordinary-laplacian",
+      "conclusion": "The rank is cast to a real number for comparison with a power of a real eigenvalue.",
+      "definitions": "The ordinary real Laplacian is diagonal degree minus adjacency, and its matrix rank is computed over the reals.",
+      "dependencies": "The comparison uses the Mathlib graph Laplacian and real matrix rank directly.",
+      "hypotheses": "Both matrices use the finite simple undirected graph admitted by the same connectedness hypothesis.",
+      "nonvacuity": "The single-edge graph gives a Laplacian of rank one within the stated hypotheses.",
+      "quantifiers": "The matrices and their rank are determined separately for every graph in the universal domain.",
+      "scope_and_credit": "The ordinary Laplacian follows Section One, and its rank is the left side of Cazenave’s row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index exists at order two and repeated eigenvalues leave the first value well defined.",
+      "clause": "largest-adjacency-eigenvalue",
+      "conclusion": "The selected adjacency eigenvalue is the base of the power on the right of the comparison.",
+      "definitions": "The Hermitian eigenvalues are in decreasing algebraic order with multiplicity, so index zero gives the largest.",
+      "dependencies": "Mathlib supplies the descending Hermitian spectrum, and the finite-index cast preserves zero.",
+      "hypotheses": "Undirected adjacency gives a symmetric real matrix, and at least two vertices ensure a first index.",
+      "nonvacuity": "The connected graph of order two has largest adjacency eigenvalue one.",
+      "quantifiers": "For each graph the eigenvalue is selected from that graph’s own real adjacency matrix.",
+      "scope_and_credit": "Section One defines the descending adjacency spectrum, and Section Eleven confirms the index convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the connected graph has radius one, and infinite distances are excluded by connectedness.",
+      "clause": "graph-radius",
+      "conclusion": "The comparison uses the natural-number radius and adds two to form the exponent.",
+      "definitions": "The radius is the minimum eccentricity, and eccentricity is the maximum shortest-path distance from a vertex.",
+      "dependencies": "Mathlib graph radius recovers the ordinary natural radius under these finite connected hypotheses.",
+      "hypotheses": "Connectedness and finite order ensure finite distances, while the order bound gives a nonempty vertex set.",
+      "nonvacuity": "The single-edge graph gives finite attained maximum distances and a finite attained minimum eccentricity.",
+      "quantifiers": "For each graph the minimum is over every vertex and each maximum is over every vertex.",
+      "scope_and_credit": "The distance, eccentricity and radius conventions come from Cazenave’s Section One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest admitted connected graph is the single edge, where both sides are one.",
+      "clause": "universal-inequality",
+      "conclusion": "The comparison is non-strict, with rank on the left and the entire sum of two and radius as the exponent.",
+      "definitions": "The sides use real ordinary Laplacian rank and the largest adjacency eigenvalue raised to two plus the radius.",
+      "dependencies": "Mathlib supplies the objects of the target, and the separate Trureturing declaration gives its negation.",
+      "hypotheses": "The antecedent is connectedness, with finite simple undirected graphs of order at least two in the binders.",
+      "nonvacuity": "Both the single edge and the recorded rooted tree belong to the universally quantified graph class.",
+      "quantifiers": "The frozen positive proposition requires the comparison for every labeled graph satisfying the source assumptions.",
+      "scope_and_credit": "Cazenave lists this full conjecture from the joint corpus. Trureturing receives credit for the formal counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c0ca02b254775c615771d89fd5d8d745b139657bfc93b7454117c92c1605950c",
+  "repository": "lean4human/L4H-20261211-151218-22B9-CazenaveLaplacianRankRadius",
+  "reviewer_operation": "site-review--Mvbu8ilCNEJegpX8zbSGGGJnU_Oafw4v6-0GrF7XeA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The table row gives the full comparison. Section One fixes the graph class, ordinary Laplacian, descending adjacency eigenvalues and the graph radius. The frozen text and Lean statement preserve these data under finite relabeling. The separate formal disproof addresses the negation of exactly this positive universal proposition.",
+  "source_digest": "39fc5e653647ddcb54e3e146cd940ed4ddc1956eaeb560968b41a3785e774762",
+  "target_id": "proposition"
+}
