@@ -24,6 +24,30 @@
           "value": "该猜想问最大邻接特征值与图半径能否共同给出普通拉普拉斯矩阵秩的上界。对于连通图，这个秩等于顶点数减一。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero parameter includes connected graphs on two vertices. Finite connected graphs have finite distances and a valid first eigenvalue.",
+        "correspondence": {
+          "conclusion": "Real ordinary Laplacian rank is at most the largest adjacency eigenvalue raised to two plus graph radius.",
+          "correspondence": "Finite relabeling preserves the matrices up to indexing, their rank and spectrum, and all distances determining the radius.",
+          "definitions": "The source defines the ordinary Laplacian, descending adjacency spectrum and radius by shortest-path eccentricity.",
+          "hypotheses": "The graph is finite, simple, undirected and connected and has at least two vertices.",
+          "reviewer": "site-review--Mvbu8ilCNEJegpX8zbSGGGJnU_Oafw4v6-0GrF7XeA",
+          "scope": "The target covers the complete rank inequality. Row thirty-nine on the Randić index is an independently listed conjecture.",
+          "source_statement": "Section Two, Table One, row thirty-eight poses the universal inequality under the conventions in Section One."
+        },
+        "dependencies": "Mathlib provides the graph and matrix objects of the target. The separate disproof imports the fixed Trureturing theorem.",
+        "domains": "Finite ordinals cover all graph orders starting at two. The exponent is natural and the comparison is real.",
+        "evidence": {
+          "audit_sha256": "17ffdc300dc0acb9a93253737b294d02c3796fab18188118d5f1f5d6085b3d03",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c0ca02b254775c615771d89fd5d8d745b139657bfc93b7454117c92c1605950c"
+        },
+        "nonvacuity": "The two-vertex single-edge graph is admissible, as is the finite tree used for the counterexample.",
+        "preparer": "site-publication-4a71e04f82e6556087bcf14724752471a279b7f8",
+        "reviewer": "site-review--Mvbu8ilCNEJegpX8zbSGGGJnU_Oafw4v6-0GrF7XeA",
+        "source_sha256": "39fc5e653647ddcb54e3e146cd940ed4ddc1956eaeb560968b41a3785e774762",
+        "target_digest": "4059fea1839a3392d82a4f4b7dc6f72212436364edc858355c292f42574d285f"
+      },
       "source": {
         "authors": [
           "Tristan Cazenave"
@@ -34,7 +58,7 @@
         "revision": "4a71e04f82e6556087bcf14724752471a279b7f8",
         "sha256": "39fc5e653647ddcb54e3e146cd940ed4ddc1956eaeb560968b41a3785e774762"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4059fea1839a3392d82a4f4b7dc6f72212436364edc858355c292f42574d285f"
     }
   }
