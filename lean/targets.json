@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-151218-22B9-CazenaveLaplacianRankRadius",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following inequality hold for every graph $G$ satisfying the assumptions?\n\n$$\\operatorname{rank}_{\\mathbb R}(\\mathcal L)\\le \\lambda_1^{\\,2+\\operatorname{rad}(G)}.$$",
+          "title": "Cazenave’s Laplacian rank and graph radius conjecture",
+          "value": "The proposed bound asks whether the largest adjacency eigenvalue and graph radius together control the rank of the ordinary Laplacian. For a connected graph this rank is one less than the number of vertices."
+        },
+        "zh": {
+          "statement": "满足下列假设的每个图 $G$ 是否都满足下式？\n\n$$\\operatorname{rank}_{\\mathbb R}(\\mathcal L)\\le \\lambda_1^{\\,2+\\operatorname{rad}(G)}.$$",
+          "title": "卡泽纳夫的拉普拉斯矩阵秩与图半径猜想",
+          "value": "该猜想问最大邻接特征值与图半径能否共同给出普通拉普拉斯矩阵秩的上界。对于连通图，这个秩等于顶点数减一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tristan Cazenave"
+        ],
+        "locator": "Section Two, Table One, row thirty-eight. Graph and matrix conventions appear in Section One.",
+        "path": "README.md",
+        "prior_credit": "Tristan Cazenave lists this conjecture from the corpus of Elie Duhamel and Tristan Cazenave. The TrureTuring preregistration identifies it as companion entry 2547129. The cited Lean theorem gives a counterexample.",
+        "revision": "4a71e04f82e6556087bcf14724752471a279b7f8",
+        "sha256": "39fc5e653647ddcb54e3e146cd940ed4ddc1956eaeb560968b41a3785e774762"
+      },
+      "state": "preparing",
+      "target_digest": "4059fea1839a3392d82a4f4b7dc6f72212436364edc858355c292f42574d285f"
+    }
+  }
 }
